@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #87ceeb;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: #1a3a52;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+    main {
+      text-align: center;
+      padding: 0;
+      width: 100%;
+      max-width: 56rem;
+    }
+    h1 {
+      font-weight: 600;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      letter-spacing: -0.02em;
+      margin: 0 0 1.25rem;
+    }
+    button {
+      font: inherit;
+      font-size: 1rem;
+      padding: 0.6rem 1.25rem;
+      border-radius: 8px;
+      border: 2px solid #1a3a52;
+      background: #fff;
+      color: #1a3a52;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #e8f4fc;
+    }
+    button:focus-visible {
+      outline: 2px solid #1a3a52;
+      outline-offset: 2px;
+    }
+    .timetable-section {
+      margin-top: 2.5rem;
+      text-align: left;
+    }
+    .timetable-section h2 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin: 0 0 0.5rem;
+      text-align: center;
+    }
+    .timetable-note {
+      font-size: 0.875rem;
+      line-height: 1.45;
+      margin: 0 0 1.25rem;
+      text-align: center;
+      opacity: 0.92;
+    }
+    .timetable-note a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .timetable-sub {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 1.5rem 0 0.75rem;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 0.25rem;
+      border-radius: 8px;
+      border: 1px solid rgba(26, 58, 82, 0.25);
+      background: rgba(255, 255, 255, 0.55);
+    }
+    table.timetable {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.75rem;
+    }
+    table.timetable th,
+    table.timetable td {
+      border: 1px solid rgba(26, 58, 82, 0.2);
+      padding: 0.45rem 0.4rem;
+      text-align: center;
+      vertical-align: middle;
+    }
+    table.timetable th {
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.9);
+      line-height: 1.25;
+    }
+    table.timetable tbody tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.35);
+    }
+    table.timetable th[scope="row"] {
+      font-weight: 600;
+      text-align: left;
+      padding-left: 0.65rem;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    body.dark table.timetable th[scope="row"] {
+      background: rgba(45, 45, 45, 0.95);
+    }
+    body.dark .table-wrap {
+      border-color: rgba(240, 240, 240, 0.25);
+      background: rgba(30, 30, 30, 0.85);
+    }
+    body.dark table.timetable th,
+    body.dark table.timetable td {
+      border-color: rgba(240, 240, 240, 0.2);
+    }
+    body.dark table.timetable th {
+      background: rgba(40, 40, 40, 0.95);
+    }
+    body.dark table.timetable tbody tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.06);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Welcome</h1>
+    <button type="button" id="dark-bg-btn">Dark background</button>
+
+    <section class="timetable-section" aria-labelledby="bus904-heading">
+      <h2 id="bus904-heading">KMB / Citybus route 904 — Hong Kong</h2>
+      <p class="timetable-note">
+        Cross-harbour route (Western Harbour Tunnel): <strong>Lai Chi Kok</strong> (荔枝角)
+        ↔ <strong>Kennedy Town (Belcher Bay)</strong> (堅尼地城卑路乍灣). Jointly operated by
+        <strong>KMB</strong> (九巴) and <strong>Citybus</strong> (城巴). Full fare about <strong>HK$12.9</strong>;
+        journey about <strong>55 minutes</strong>. Times below are <strong>service hours and headways</strong> (approximate
+        minutes between buses)—check the
+        <a href="https://search.kmb.hk/KMBWebSite/?action=routesearch&amp;route=904" rel="noopener noreferrer" target="_blank">KMB route 904 page</a>
+        or app for live departures before travelling.
+      </p>
+
+      <h3 class="timetable-sub">From Lai Chi Kok Bus Terminus 荔枝角巴士總站</h3>
+      <div class="table-wrap">
+        <table class="timetable">
+          <thead>
+            <tr>
+              <th scope="col">Day</th>
+              <th scope="col">Service hours (HKT)</th>
+              <th scope="col">Headway (min)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" rowspan="15">Mon–Fri</th>
+              <td>06:48–07:48</td><td>20</td>
+            </tr>
+            <tr><td>08:18–08:48</td><td>30</td></tr>
+            <tr><td>09:15–09:45</td><td>30</td></tr>
+            <tr><td>10:15–10:45</td><td>30</td></tr>
+            <tr><td>11:15–12:15</td><td>30</td></tr>
+            <tr><td>12:45–13:45</td><td>30</td></tr>
+            <tr><td>14:15–15:05</td><td>25</td></tr>
+            <tr><td>15:30–16:20</td><td>25</td></tr>
+            <tr><td>16:45–17:06</td><td>21</td></tr>
+            <tr><td>17:24</td><td>—</td></tr>
+            <tr><td>17:42–18:36</td><td>18</td></tr>
+            <tr><td>19:00–19:30</td><td>30</td></tr>
+            <tr><td>20:03–20:30</td><td>30</td></tr>
+            <tr><td>21:00–21:30</td><td>30</td></tr>
+            <tr><td>22:00</td><td>Last bus</td></tr>
+            <tr>
+              <th scope="row" rowspan="12">Saturday</th>
+              <td>06:48–07:30</td><td>24</td>
+            </tr>
+            <tr><td>08:00–08:30</td><td>30</td></tr>
+            <tr><td>09:00–09:30</td><td>30</td></tr>
+            <tr><td>10:00–10:30</td><td>30</td></tr>
+            <tr><td>11:00–12:00</td><td>30</td></tr>
+            <tr><td>12:30–13:30</td><td>30</td></tr>
+            <tr><td>14:00–15:00</td><td>30</td></tr>
+            <tr><td>15:30–16:30</td><td>30</td></tr>
+            <tr><td>17:00–18:00</td><td>30</td></tr>
+            <tr><td>18:30–19:30</td><td>30</td></tr>
+            <tr><td>20:00–21:00</td><td>30</td></tr>
+            <tr><td>21:30–22:00</td><td>30</td></tr>
+            <tr>
+              <th scope="row" rowspan="15">Sun &amp; PH</th>
+              <td>07:15–08:05</td><td>25</td>
+            </tr>
+            <tr><td>08:30–09:30</td><td>20</td></tr>
+            <tr><td>10:00–10:30</td><td>20</td></tr>
+            <tr><td>11:00–11:30</td><td>30</td></tr>
+            <tr><td>12:00–12:30</td><td>30</td></tr>
+            <tr><td>13:00–13:30</td><td>30</td></tr>
+            <tr><td>14:00–14:30</td><td>30</td></tr>
+            <tr><td>15:00–15:30</td><td>30</td></tr>
+            <tr><td>16:00–16:30</td><td>30</td></tr>
+            <tr><td>17:00–17:30</td><td>30</td></tr>
+            <tr><td>18:00–18:30</td><td>30</td></tr>
+            <tr><td>19:00–19:30</td><td>30</td></tr>
+            <tr><td>20:00–20:30</td><td>30</td></tr>
+            <tr><td>21:00–21:30</td><td>20</td></tr>
+            <tr><td>22:00</td><td>Last bus</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="timetable-sub">From Kennedy Town (Belcher Bay) 堅尼地城（卑路乍灣）</h3>
+      <div class="table-wrap">
+        <table class="timetable">
+          <thead>
+            <tr>
+              <th scope="col">Day</th>
+              <th scope="col">Service hours (HKT)</th>
+              <th scope="col">Headway (min)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" rowspan="13">Mon–Fri</th>
+              <td>06:18–07:48</td><td>30</td>
+            </tr>
+            <tr><td>08:08–08:48</td><td>20</td></tr>
+            <tr><td>09:15–09:45</td><td>30</td></tr>
+            <tr><td>10:15–10:45</td><td>30</td></tr>
+            <tr><td>11:15–12:15</td><td>30</td></tr>
+            <tr><td>12:45–13:45</td><td>30</td></tr>
+            <tr><td>14:15–15:05</td><td>25</td></tr>
+            <tr><td>15:30–16:20</td><td>25</td></tr>
+            <tr><td>16:38–17:24</td><td>23</td></tr>
+            <tr><td>17:48–18:36</td><td>24</td></tr>
+            <tr><td>19:00–20:00</td><td>30</td></tr>
+            <tr><td>20:30–21:00</td><td>30</td></tr>
+            <tr><td>21:00</td><td>Last bus</td></tr>
+            <tr>
+              <th scope="row" rowspan="12">Saturday</th>
+              <td>06:18–07:30</td><td>24</td>
+            </tr>
+            <tr><td>08:00–08:30</td><td>30</td></tr>
+            <tr><td>09:00–09:30</td><td>30</td></tr>
+            <tr><td>10:00–10:30</td><td>30</td></tr>
+            <tr><td>11:00–12:00</td><td>30</td></tr>
+            <tr><td>12:30–13:30</td><td>30</td></tr>
+            <tr><td>14:00–15:00</td><td>30</td></tr>
+            <tr><td>15:30–16:30</td><td>30</td></tr>
+            <tr><td>17:00–18:00</td><td>30</td></tr>
+            <tr><td>18:30–19:30</td><td>30</td></tr>
+            <tr><td>20:00–20:30</td><td>30</td></tr>
+            <tr><td>21:00</td><td>Last bus</td></tr>
+            <tr>
+              <th scope="row" rowspan="14">Sun &amp; PH</th>
+              <td>07:15–08:05</td><td>25</td>
+            </tr>
+            <tr><td>08:30–09:30</td><td>30</td></tr>
+            <tr><td>10:00–10:30</td><td>30</td></tr>
+            <tr><td>11:00–11:30</td><td>30</td></tr>
+            <tr><td>12:00–12:30</td><td>30</td></tr>
+            <tr><td>13:00–13:30</td><td>30</td></tr>
+            <tr><td>14:00–14:30</td><td>30</td></tr>
+            <tr><td>15:00–15:30</td><td>30</td></tr>
+            <tr><td>16:00–16:30</td><td>30</td></tr>
+            <tr><td>17:00–17:30</td><td>30</td></tr>
+            <tr><td>18:00–18:30</td><td>30</td></tr>
+            <tr><td>19:00–19:30</td><td>30</td></tr>
+            <tr><td>20:00–20:30</td><td>30</td></tr>
+            <tr><td>21:00</td><td>Last bus</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="timetable-note" style="margin-top: 1rem;">
+        PH = public holiday. “—” = listed as a single timed slot in the public summary. Some trips are operated by KMB and
+        others by Citybus. Fares and sections may change—verify on operator notices.
+      </p>
+    </section>
+  </main>
+  <script>
+    document.getElementById("dark-bg-btn").addEventListener("click", function () {
+      document.body.classList.add("dark");
+      document.body.style.background = "#000000";
+      document.body.style.color = "#f0f0f0";
+      this.style.borderColor = "#f0f0f0";
+      this.style.color = "#f0f0f0";
+      this.style.background = "#1a1a1a";
+    });
+  </script>
+</body>
+</html>
